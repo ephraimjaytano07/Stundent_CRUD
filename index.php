@@ -13,6 +13,9 @@ $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
 $success = $_SESSION['success'] ?? '';
 unset($_SESSION['success']);
 
+$error = $_SESSION['error'] ?? '';
+unset($_SESSION['error']);
+
 function e($value) {
     return htmlspecialchars(
         (string)$value,
@@ -68,6 +71,12 @@ function e($value) {
         </div>
     <?php endif; ?>
 
+    <?php if ($error): ?>
+        <div class="alert error">
+            <?= e($error) ?>
+        </div>
+    <?php endif; ?>
+
     <div class="table-card">
 
         <h3>Registered Students</h3>
@@ -86,6 +95,7 @@ function e($value) {
                         <th>Course</th>
                         <th>Year Level</th>
                         <th>Date Registered</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
 
@@ -125,6 +135,31 @@ function e($value) {
                             <td>
                                 <?= e($student['created_at']) ?>
                             </td>
+
+                            <td>
+                                <a href="edit.php?id=<?= e($student['id']) ?>"
+                                class="btn add-btn">
+                                    Edit
+                                </a>
+
+                                <form method="POST"
+                                    action="delete.php"
+                                    style="display: inline;"
+                                    onsubmit="return confirm('Are you sure you want to delete this student?');">
+
+                                    <input type="hidden"
+                                        name="id"
+                                        value="<?= e($student['id']) ?>">
+
+                                    <button type="submit" class="btn delete-btn">
+                                        Delete
+                                    </button>
+
+                                </form>
+                            </td>
+
+
+
                         </tr>
 
                     <?php endforeach; ?>
@@ -132,7 +167,7 @@ function e($value) {
                 <?php else: ?>
 
                     <tr>
-                        <td colspan="8" class="empty">
+                        <td colspan="9" class="empty">
                             No student records found.
                         </td>
                     </tr>
