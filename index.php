@@ -86,6 +86,7 @@ function e($value) {
                         <th>Course</th>
                         <th>Year Level</th>
                         <th>Date Registered</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
 
@@ -125,6 +126,13 @@ function e($value) {
                             <td>
                                 <?= e($student['created_at']) ?>
                             </td>
+
+                            <td>
+                                <a href="edit.php?id=<?= e($student['id']) ?>"
+                                class="btn add-btn">
+                                    Edit
+                                </a>
+                            </td>
                         </tr>
 
                     <?php endforeach; ?>
@@ -132,7 +140,7 @@ function e($value) {
                 <?php else: ?>
 
                     <tr>
-                        <td colspan="8" class="empty">
+                        <td colspan="9" class="empty">
                             No student records found.
                         </td>
                     </tr>
