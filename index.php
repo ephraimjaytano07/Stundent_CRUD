@@ -13,6 +13,9 @@ $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
 $success = $_SESSION['success'] ?? '';
 unset($_SESSION['success']);
 
+$error = $_SESSION['error'] ?? '';
+unset($_SESSION['error']);
+
 function e($value) {
     return htmlspecialchars(
         (string)$value,
@@ -65,6 +68,12 @@ function e($value) {
     <?php if ($success): ?>
         <div class="alert success">
             <?= e($success) ?>
+        </div>
+    <?php endif; ?>
+
+    <?php if ($error): ?>
+        <div class="alert error">
+            <?= e($error) ?>
         </div>
     <?php endif; ?>
 
@@ -132,7 +141,25 @@ function e($value) {
                                 class="btn add-btn">
                                     Edit
                                 </a>
+
+                                <form method="POST"
+                                    action="delete.php"
+                                    style="display: inline;"
+                                    onsubmit="return confirm('Are you sure you want to delete this student?');">
+
+                                    <input type="hidden"
+                                        name="id"
+                                        value="<?= e($student['id']) ?>">
+
+                                    <button type="submit" class="btn delete-btn">
+                                        Delete
+                                    </button>
+
+                                </form>
                             </td>
+
+
+
                         </tr>
 
                     <?php endforeach; ?>

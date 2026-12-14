@@ -2,14 +2,14 @@
 <?php
 
 $host = "localhost";
-$port = "3307";
+// $port = "3307";
 $dbname = "student_db";
 $username = "root";
 $password = "";
 
 try {
     $conn = new PDO(
-        "mysql:host=$host;port=3307;dbname=$dbname;charset=utf8mb4",
+        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
         $username,
         $password
     );

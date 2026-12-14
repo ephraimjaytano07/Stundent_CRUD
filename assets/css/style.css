@@ -209,6 +209,27 @@ textarea:focus {
     padding: 12px 20px;
 }
 
+/* Edit Button */
+.edit-btn {
+    background-color: #6a994e;
+    color: white;
+}
+
+/* Delete Button */
+.delete-btn {
+    background-color: #D94357;
+    color: white;
+}
+
+/* Hover Effects */
+.edit-btn:hover {
+    background-color: #4f772d;
+}
+
+.delete-btn:hover {
+    background-color: #bd3548;
+}
+
 .cancel-btn {
     display: inline-block;
     margin-left: 12px;
@@ -304,6 +325,52 @@ tbody tr:last-child td {
     color: var(--navy);
     font-size: 14px;
     font-weight: 700;
+}
+
+/* 9.1 TABLE ACTION BUTTONS (Edit / Delete) */
+td:last-child {
+    white-space: nowrap;          /* keeps both buttons on one line */
+}
+
+td:last-child form {
+    display: inline-block;
+    margin: 0;                    /* removes the global form margin */
+    vertical-align: middle;
+}
+
+td:last-child .btn {
+    display: inline-block;
+    width: auto;                  /* overrides the 100% width on mobile */
+    margin: 0;                    /* removes the margin-top: 20px */
+    padding: 6px 12px;
+    font-size: 12px;
+    line-height: 1.4;
+    border-radius: 6px;
+    vertical-align: middle;
+    color: #fff;
+}
+
+/* Edit (the <a> link) */
+td:last-child a.btn {
+    background: #6a994e;
+    margin-right: 6px;
+}
+
+td:last-child a.btn:hover {
+    background: #4f772d;
+    box-shadow: none;
+    transform: translateY(-1px);
+}
+
+/* Delete (the <button>) */
+td:last-child .delete-btn {
+    background: #D94357;
+}
+
+td:last-child .delete-btn:hover {
+    background: #bd3548;
+    box-shadow: none;
+    transform: translateY(-1px);
 }
 
 /* 10. ALERT MESSAGES */
