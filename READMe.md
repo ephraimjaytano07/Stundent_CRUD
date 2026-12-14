@@ -1,75 +1,73 @@
-Student Management System
+# Student Management System
 
-A simple web-based Student Management System developed using PHP, MySQL, HTML, and CSS. This system allows users to register students and view their records.
+A simple web-based system for managing student records using PHP and MySQL.
 
-Features
-Add/Register new students.
-View all registered students.
-Validate student information.
-Prevent duplicate student numbers.
-Display success and error messages.
-Store student records in a MySQL database.
-Secure database queries using PDO prepared statements.
-Technologies Used
-PHP
-MySQL
-HTML5
-CSS3
-PDO (PHP Data Objects)
-Project Structure
-text
+## Features
+
+- Add new student records.
+- View all student records.
+- Edit student information.
+- Delete student records.
+- Validate student information.
+- Prevent duplicate student numbers.
+
+## Technologies Used
+
+- PHP
+- MySQL
+- HTML
+- CSS
+- PDO
+
+## Project Structure
+
+```text
 student-management-system/
 │
 ├── assets/
 │   └── css/
 │       └── style.css
 │
+├── database/
+│   └── project.sql
+│
+├── create.php
+├── edit.php
+├── delete.php
 ├── db.php
 ├── index.php
-├── create.php
 └── README.md
+```
 
-Database Setup
-Open phpMyAdmin.
-Create a database named student_db.
-Execute the following SQL query to create the students table:
-sql
-CREATE TABLE students (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    student_number VARCHAR(50) NOT NULL UNIQUE,
-    first_name VARCHAR(100) NOT NULL,
-    last_name VARCHAR(100) NOT NULL,
-    email VARCHAR(150) NOT NULL,
-    course VARCHAR(150) NOT NULL,
-    year_level INT NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+## Database Setup
 
-Database Configuration
+1. Open XAMPP and start Apache and MySQL.
+2. Open phpMyAdmin.
+3. Create a database named `student_db`.
+4. Import the `project.sql` file from the database folder.
 
-Update the database settings in db.php if necessary.
+## How to Run
 
-php
-$host = "localhost";
-$port = "3307";
-$dbname = "student_db";
-$username = "root";
-$password = "";
+1. Place the project folder inside the XAMPP `htdocs` folder.
+2. Make sure Apache and MySQL are running.
+3. Check the database settings in `db.php`.
+4. Open your browser.
+5. Visit:
 
-How to Run
-Install XAMPP or another local PHP and MySQL development environment.
-Start Apache and MySQL.
-Place the project folder inside your server's htdocs directory.
-Create the student_db database.
-Import or execute the SQL table creation query.
-Make sure the MySQL port matches the configuration in db.php.
-Open your browser and visit:
-text
+```text
 http://localhost/student-management-system/
+```
 
-Available Pages
-File	Description
-index.php	Displays all registered student records.
-create.php	Contains the student registration form and validation.
-db.php	Handles the database connection.
-Author
+## Available Pages
+
+| File | Description |
+|---|---|
+| `index.php` | Displays student records. |
+| `create.php` | Adds a new student. |
+| `edit.php` | Updates student information. |
+| `delete.php` | Deletes a student record. |
+| `db.php` | Connects to the database. |
+
+## Author
+
+Student Management System Project
